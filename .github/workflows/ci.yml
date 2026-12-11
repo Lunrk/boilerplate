@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded pull request runs; every push to main gets a full run.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    # Required status check: keep in sync with .github/rulesets/main.json.
+    name: verify
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Installs pnpm (version from package.json and the lockfile) and Node.js,
+      # then runs `pnpm install --frozen-lockfile`.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          # Must be explicit: otherwise the `devEngines.runtime` range in
+          # package.json takes precedence and selects the newest matching Node.js.
+          node-version-file: .node-version
+          require-lockfile: true
+          cache: true
+          # Pull request caches are only visible to that pull request, so only
+          # pushes to main save the shared cache.
+          save-cache: ${{ github.event_name == 'push' }}
+
+      - run: pnpm verify

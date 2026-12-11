@@ -1,0 +1,44 @@
+name: PR title
+
+# Pull requests are squash-merged, so the PR title becomes the commit header on
+# main. Commits inside the pull request are already checked by the local
+# commit-msg hook.
+on:
+  pull_request:
+    # `synchronize`: required checks must report on every new head commit.
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    # Required status check: keep in sync with .github/rulesets/main.json.
+    name: pr-title
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .node-version
+          require-lockfile: true
+          cache: true
+          save-cache: false
+
+      # Lint the title as it will land: GitHub appends " (#<number>)" when it
+      # squashes. The title is passed through an environment variable, never
+      # interpolated into the script.
+      - name: Lint the squash commit header
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: printf '%s (#%s)\n' "$TITLE" "$NUMBER" | pnpm exec commitlint
