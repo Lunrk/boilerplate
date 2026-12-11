@@ -21,3 +21,12 @@ minimumReleaseAgeStrict: true
 # provenance) than an earlier release. Also checks the pinned pnpm version.
 # For legitimate exceptions, use trustPolicyExclude.
 trustPolicy: no-downgrade
+
+catalog:
+  # Vite+ ships its own Vite build; keep this alias in step with vite-plus.
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vite-plus: 1.10.0
+
+# Any dependency or plugin that imports `vite` gets the Vite+ core above.
+overrides:
+  vite@*: "catalog:"
