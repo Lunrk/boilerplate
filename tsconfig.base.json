@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    // Language and environment. Set explicitly: TypeScript 7's default target
+    // follows the current year, and an unset `lib` would add DOM types to
+    // every package. Apps add "dom"; packages add "node" to `types`.
+    "target": "es2024",
+    "lib": ["es2024"],
+    "types": [],
+
+    // Modules. `nodenext` follows Node's real resolution rules, so code checked
+    // this way runs in Node and bundlers alike. Bundled apps override `module`
+    // with "preserve".
+    "module": "nodenext",
+    "moduleDetection": "force",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+
+    // Type checking.
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+
+    // Only syntax that type stripping (Node, Oxc, Vite) can remove, and only
+    // imports that compile the same file by file.
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+
+    // TypeScript only checks; Vite+ builds.
+    "noEmit": true,
+    "skipLibCheck": true
+  }
+}

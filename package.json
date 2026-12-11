@@ -10,6 +10,7 @@
     "prepare": "vp config --hooks-dir .githooks"
   },
   "devDependencies": {
+    "typescript": "catalog:",
     "vite-plus": "catalog:"
   },
   "devEngines": {
