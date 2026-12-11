@@ -13,4 +13,9 @@ export default defineConfig({
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
   },
+  run: {
+    // Cache package.json scripts as well as tasks (local only). Give tasks with
+    // side effects, such as deploy or publish, `cache: false`.
+    cache: true,
+  },
 });

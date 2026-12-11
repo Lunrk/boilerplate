@@ -7,11 +7,19 @@
   "scripts": {
     "check": "vp check",
     "fix": "vp check --fix",
-    "prepare": "vp config --hooks-dir .githooks"
+    "verify": "vp check",
+    "prepare": "vp config --no-agent --hooks-dir .githooks"
   },
   "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
   },
   "devEngines": {
     "runtime": {

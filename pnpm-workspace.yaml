@@ -23,6 +23,8 @@ minimumReleaseAgeStrict: true
 trustPolicy: no-downgrade
 
 catalog:
+  "@commitlint/cli": ^21.3.0
+  "@commitlint/config-conventional": ^21.3.0
   typescript: ^7.0.2
   # Vite+ ships its own Vite build; keep this alias in step with vite-plus.
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
