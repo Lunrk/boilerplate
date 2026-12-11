@@ -1,0 +1,28 @@
+# Normalize line endings: store text as LF in the repo and check it out as LF
+# on every OS. This overrides each contributor's core.autocrlf setting.
+* text=auto eol=lf
+
+# Windows-only scripts need CRLF to run reliably.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary files: never normalize line endings and never text-diff.
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.webp   binary
+*.avif   binary
+*.ico    binary
+*.pdf    binary
+*.woff   binary
+*.woff2  binary
+*.ttf    binary
+*.otf    binary
+*.eot    binary
+*.zip    binary
+*.gz     binary
+*.tgz    binary
+
+# Generated files: collapsed in GitHub diffs and left out of language stats.
+pnpm-lock.yaml linguist-generated=true

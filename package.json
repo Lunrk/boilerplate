@@ -1,0 +1,15 @@
+{
+  "name": "boilerplate",
+  "private": true,
+  "description": "AI-ready TypeScript monorepo boilerplate",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=26.0.0",
+      "onFail": "error"
+    }
+  }
+}

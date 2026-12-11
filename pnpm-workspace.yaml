@@ -1,0 +1,23 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Catalogs: one version of each dependency for the whole workspace.
+# `pnpm add <pkg>` records the version in `catalog:` below and writes
+# `"<pkg>": "catalog:"` in the package; requesting a different range fails.
+catalogMode: strict
+
+# Supply-chain security. pnpm 12 already defaults to: dependency build scripts
+# blocked until approved in `allowBuilds` (strictDepBuilds), git/tarball
+# dependencies allowed only as direct dependencies (blockExoticSubdeps), and
+# lockfile re-verification against these policies (trustLockfile: false).
+
+# Install only versions published at least 1 day ago (value in minutes; this
+# is pnpm's default). Strict: fail instead of falling back to a newer version.
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+
+# Fail if a version has weaker publish evidence (trusted publishing,
+# provenance) than an earlier release. Also checks the pinned pnpm version.
+# For legitimate exceptions, use trustPolicyExclude.
+trustPolicy: no-downgrade
