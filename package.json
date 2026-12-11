@@ -7,12 +7,14 @@
   "scripts": {
     "check": "vp check",
     "fix": "vp check --fix",
-    "verify": "vp check",
+    "knip": "knip && knip --cycles",
+    "verify": "vp check && pnpm knip",
     "prepare": "vp config --no-agent --hooks-dir .githooks"
   },
   "devDependencies": {
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
+    "knip": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   },
@@ -28,5 +30,20 @@
       "onFail": "error"
     }
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.29.0",
+  "knip": {
+    "git-hooks": {
+      "config": [
+        ".githooks/*"
+      ]
+    },
+    "ignoreDependencies": [
+      "git-hooks"
+    ],
+    "includeEntryExports": true,
+    "treatConfigHintsAsErrors": true,
+    "rules": {
+      "cycles": "error"
+    }
+  }
 }
