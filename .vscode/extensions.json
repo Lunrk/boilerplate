@@ -1,3 +1,8 @@
 {
-  "recommendations": ["VoidZero.vite-plus-extension-pack", "TypeScriptTeam.native-preview"]
+  "recommendations": [
+    "VoidZero.vite-plus-extension-pack",
+    "oxc.oxc-vscode",
+    "TypeScriptTeam.native-preview",
+    "PKief.material-icon-theme"
+  ]
 }
