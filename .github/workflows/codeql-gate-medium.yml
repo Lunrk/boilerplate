@@ -1,0 +1,19 @@
+# Intentionally vulnerable CodeQL fixture (medium). It never runs: it only
+# matches pull requests into a branch that does not exist, the job is disabled,
+# and the token has no permissions.
+name: CodeQL gate fixture (medium)
+
+on:
+  pull_request:
+    branches: [codeql-gate-fixture-never-matches]
+
+permissions: {}
+
+jobs:
+  fixture:
+    if: false
+    runs-on: ubuntu-26.04
+    steps:
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: echo "TITLE=$TITLE" >> "$GITHUB_ENV"
