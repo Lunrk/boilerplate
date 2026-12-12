@@ -1,0 +1,20 @@
+# Intentionally vulnerable CodeQL fixture (critical). It never runs:
+# issue_comment workflows only run from the default branch, this file is never
+# merged, and the job is disabled. The write permission is what makes CodeQL
+# classify the injection as critical.
+name: CodeQL gate fixture (critical)
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  fixture:
+    if: false
+    runs-on: ubuntu-26.04
+    permissions:
+      issues: write
+    steps:
+      - run: echo "${{ github.event.comment.body }}"
