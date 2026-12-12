@@ -1,0 +1,54 @@
+name: CodeQL
+
+# No schedule: `tools: linked` ties the CodeQL version to the action pin, so
+# queries only change when the action is updated, and that update is scanned
+# on its pull request and on main.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded pull request runs; every push to main gets a full run.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    # Code scanning is free for public repositories. Private repositories need
+    # GitHub Code Security: set the repository or organization variable
+    # CODEQL_ENABLED to "true" to opt in. Otherwise the job is skipped.
+    if: ${{ !github.event.repository.private || vars.CODEQL_ENABLED == 'true' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      actions: read # The action reads this workflow run to build the analysis key.
+      contents: read # Checkout; required in private repositories.
+      security-events: write # Upload results to code scanning.
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Keep every github/codeql-action reference on the same commit.
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          # Interpreted languages: no build and no dependency install.
+          build-mode: none
+          queries: security-extended
+          # The CodeQL version shipped with this action release, instead of
+          # one GitHub selects server-side.
+          tools: linked
+
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:${{ matrix.language }}
