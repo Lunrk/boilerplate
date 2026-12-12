@@ -1,0 +1,54 @@
+// Renovate: https://docs.renovatebot.com/configuration-options/
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    // Recommended defaults, digest-pinned actions, config migration PRs,
+    // weekly lock file maintenance, and a 3-day minimum release age for npm.
+    "config:best-practices",
+    // Conventional Commit PR titles, also before the history allows detection.
+    ":semanticCommits",
+    // vite-plus, its `vite` alias, and Vitest packages in one PR.
+    "group:vitePlus",
+  ],
+  // pnpm rejects versions younger than its own minimumReleaseAge (1 day);
+  // security updates wait as long, so their PRs always get a lock file.
+  vulnerabilityAlerts: {
+    minimumReleaseAge: "1 day",
+  },
+  lockFileMaintenance: {
+    // All of Monday (UTC), not just before 4 AM: the hosted app processes a
+    // repository about every 4 hours and could miss a shorter window.
+    schedule: ["* * * * 1"],
+  },
+  packageRules: [
+    {
+      description: "Vite+ fails when vite-plus and its alias diverge, so a major alias update stays in the same PR",
+      extends: ["packages:vitePlus"],
+      separateMajorMinor: false,
+    },
+    {
+      description: "Major Node.js and pnpm updates wait for approval on the Dependency Dashboard",
+      matchPackageNames: ["node", "pnpm"],
+      matchUpdateTypes: ["major"],
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: "Give action releases the same review window as npm packages",
+      matchDatasources: ["github-tags"],
+      matchUpdateTypes: ["major", "minor", "patch"],
+      minimumReleaseAge: "3 days",
+    },
+    {
+      description: "A pinned tag that moved to another commit keeps its old release date, so the release age cannot apply; wait for approval",
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["digest"],
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: "One PR for minor and patch GitHub Actions updates",
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "GitHub Actions",
+    },
+  ],
+}
