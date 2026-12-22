@@ -1,11 +1,11 @@
 {
   "name": "boilerplate",
   "private": true,
-  "description": "AI-ready TypeScript monorepo boilerplate",
+  "description": "AI-ready full-stack TypeScript starter kit",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "new": "vp create --no-agent",
+    "dev": "vp run -r --parallel --no-cache dev",
     "check": "vp check",
     "fix": "vp check --fix",
     "knip": "knip && knip --cycles && knip --strict --dependencies",

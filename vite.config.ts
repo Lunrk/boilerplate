@@ -1,19 +1,13 @@
 import { defineConfig } from "vite-plus";
 
+// A relative path is the only way around another package's `exports` and the
+// dependencies declared in package.json.
+const noParentImports = {
+  regex: "^\\.\\.(/|$)",
+  message: "Use `#/` inside a package and the package name across packages.",
+};
+
 export default defineConfig({
-  create: {
-    // `vp create` writes new packages next to their generator, so generators
-    // live in the directory they generate into.
-    templates: [
-      {
-        name: "package",
-        description: "Internal TypeScript package",
-        template: "./packages/create-package",
-      },
-      { name: "app", description: "Browser application", template: "./apps/create-app" },
-      { name: "service", description: "Node.js service", template: "./apps/create-service" },
-    ],
-  },
   staged: {
     "*": "vp check --fix",
   },
@@ -25,20 +19,28 @@ export default defineConfig({
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",
-      // A relative path is the only way around another package's `exports` and
-      // the dependencies declared in package.json.
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
+      "no-restricted-imports": ["error", { patterns: [noParentImports] }],
+    },
+    overrides: [
+      {
+        // Browser code. An override replaces the rule, so it repeats the pattern.
+        files: ["apps/web/src/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
             {
-              regex: "^\\.\\.(/|$)",
-              message: "Use `#/` inside a package and the package name across packages.",
+              patterns: [
+                noParentImports,
+                {
+                  regex: "^node:|^@workspace/(api|db)(/|$)|^@workspace/[^/]+/server(/|$)",
+                  message: "Server-only code must not reach the browser.",
+                },
+              ],
             },
           ],
         },
-      ],
-    },
+      },
+    ],
     options: { typeAware: true, typeCheck: true },
   },
   run: {

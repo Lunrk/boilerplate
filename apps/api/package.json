@@ -1,0 +1,26 @@
+{
+  "name": "@workspace/api",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {},
+  "scripts": {
+    "build": "vp pack",
+    "dev": "node --watch src/main.ts",
+    "start": "node dist/main.mjs",
+    "test": "vp test",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@fastify/helmet": "catalog:",
+    "fastify": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:"
+  }
+}

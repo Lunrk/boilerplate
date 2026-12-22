@@ -50,5 +50,15 @@
       matchUpdateTypes: ["minor", "patch"],
       groupName: "GitHub Actions",
     },
+    {
+      description: "Drizzle also publishes branch builds (1.0.0-rc.5-5935859) that sort above every later release candidate; accept only rc.N and stable versions",
+      matchPackageNames: ["drizzle-orm", "drizzle-kit"],
+      allowedVersions: "/^\\d+\\.\\d+\\.\\d+(-rc\\.\\d+)?$/",
+    },
+    {
+      description: "UI SDK is in beta: also follow betas of its next version, never beyond the npm latest tag",
+      matchPackageNames: ["@ui-sdk/**"],
+      ignoreUnstable: false,
+    },
   ],
 }

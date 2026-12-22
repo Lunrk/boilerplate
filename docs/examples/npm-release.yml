@@ -1,5 +1,5 @@
 # Example, not active: GitHub only runs workflows in .github/workflows.
-# Read "Release" in docs/packages.md before copying this file there.
+# Read "Release" in docs/releases.md before copying this file there.
 #
 # Renovate does not update this copy. Before activating it, check every action
 # pin: take checkout and pnpm/setup from ci.yml, and compare the artifact
