@@ -5,10 +5,14 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "new": "vp create --no-agent",
     "check": "vp check",
     "fix": "vp check --fix",
-    "knip": "knip && knip --cycles",
-    "verify": "vp check && pnpm knip",
+    "knip": "knip && knip --cycles && knip --strict --dependencies",
+    "typecheck": "vp run -r typecheck",
+    "test": "vp run -r test",
+    "build": "vp run -r build",
+    "verify": "vp check && pnpm knip && pnpm typecheck && pnpm test && pnpm build",
     "prepare": "vp config --no-agent --hooks-dir .githooks"
   },
   "devDependencies": {
