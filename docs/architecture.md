@@ -6,7 +6,7 @@
 | -------------- | ------------------------------------------------ | ------- |
 | Web            | React, built with Vite+                          | Ready   |
 | Routing, data  | TanStack Router, TanStack Query                  | Ready   |
-| UI             | shadcn/ui on UI SDK (beta), Tailwind CSS 4       | Planned |
+| UI             | shadcn/ui on UI SDK (beta), Tailwind CSS 4       | Ready   |
 | API            | Fastify 5                                        | Ready   |
 | Contracts      | Zod 4                                            | Planned |
 | Database       | PostgreSQL, Drizzle 1.0 (release candidate)      | Planned |
@@ -57,7 +57,7 @@ Drizzle 1.0 and UI SDK are used before their stable release, on purpose. Expect 
 
 ## Trade-offs
 
-- **TanStack Router and Query over plain React.** The web app's JavaScript is 108 kB gzipped instead of 68 kB.
+- **TanStack Router and Query over plain React.** This took the web app's JavaScript from 68 to 108 kB gzipped. The components and theme switch bring it to 140 kB.
 - **Fastify over Elysia and NestJS.** Elysia's Node.js adapter cannot provide the client IP address, which rate limiting needs. NestJS decorators do not work with `erasableSyntaxOnly` or with Node.js running TypeScript directly.
 - **Drizzle over Prisma.** Current Prisma releases fail the pnpm trust policy, and older ones need install scripts.
-- **UI SDK over Base UI.** It replaces Base UI under the shadcn/ui components. In our test, the button code was 37 kB gzipped instead of 26 kB.
+- **UI SDK over Base UI.** It replaces Base UI under the shadcn/ui components. In our test, the button code was 37 kB gzipped instead of 26 kB. Its own theming is not used: it is experimental, and shadcn themes would not work with it.

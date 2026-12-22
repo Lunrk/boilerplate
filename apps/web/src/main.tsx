@@ -1,4 +1,5 @@
 import { RouterProvider } from "@tanstack/react-router";
+import "@workspace/ui/globals.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createAppRouter } from "#/router.tsx";

@@ -26,6 +26,7 @@ catalog:
   "@commitlint/cli": ^21.3.0
   "@commitlint/config-conventional": ^21.3.0
   "@fastify/helmet": ^13.2.1
+  "@tailwindcss/vite": ^4.3.5
   "@tanstack/react-query": ^5.108.9
   "@tanstack/react-router": ^1.171.0
   "@tanstack/router-plugin": ^1.170.1
@@ -34,12 +35,22 @@ catalog:
   "@types/node": ^26.6.5
   "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
+  "@ui-sdk/core": 0.1.0-beta.26
+  "@ui-sdk/react": 0.1.0-beta.26
   "@vitejs/plugin-react": ^6.3.1
+  class-variance-authority: ^0.7.1
+  cn: ^0.5.2
   fastify: ^5.12.10
   jsdom: ^31.3.0
   knip: ^6.55.0
+  lucide-react: ^1.94.0
   react: ^19.3.1
   react-dom: ^19.3.1
+  # Used by `pnpm shadcn` in packages/ui, never installed. Exact, so that
+  # everyone runs the same CLI.
+  shadcn: 4.24.1
+  tailwindcss: ^4.3.5
+  tw-animate-css: ^1.5.0
   typescript: ^7.0.2
   # Vite+ ships its own Vite build; keep this alias in step with vite-plus.
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
