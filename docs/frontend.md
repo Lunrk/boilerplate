@@ -12,6 +12,8 @@
 | `api.ts`               | `getJson`, `ApiError`, and which failures are worth retrying |
 | `pages.tsx`            | Default loading, error, and not-found pages                  |
 
+Components, colors, and themes come from `packages/ui`: see [User interface](ui.md).
+
 ## Routes
 
 Create a file in `routes/` while `pnpm dev` runs: the plugin fills it in and updates `routeTree.gen.ts`. Commit both. Never edit the generated file.
@@ -87,6 +89,13 @@ Tests open an address with a stubbed `fetch` and check what the user sees; `rout
 
 After a deployment, an open tab may ask for a file that no longer exists. With a 404, the router reloads the page once and gets the new version. `vite preview` does not follow the 404 rule, so test this on the real server.
 
-The build has no inline scripts or styles, so it works with a strict policy such as `Content-Security-Policy: default-src 'self'`.
+The build has no inline scripts or styles, so it works with a strict policy such as `Content-Security-Policy: default-src 'self'`. Two lines in `index.html` keep it that way:
+
+- `theme.js` is a separate file because an inline script would be blocked.
+- `<meta property="csp-nonce" />` is a setting for UI SDK, not a nonce. Components such as dialogs add styles while the page runs. Without the tag, they use `<style>` elements, which the policy blocks. With the tag and no nonce, they use [constructed style sheets](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/CSSStyleSheet), which the policy does not restrict. `@layer ui-sdk;` must stay first in `globals.css`, or these styles override ours.
+
+UI SDK [documents this tag](https://ui-sdk.dev/docs/react/styling-and-animation#content-security-policy) and tests it, but it is in beta: when you update it, open a dialog under a strict policy and look for errors in the console. The components in use today need no such styles, so nothing would fail before the first popup is added.
+
+Never put a fixed value in the tag or add `'unsafe-inline'` to the policy. A nonce only protects if the server creates a new one for every response.
 
 There is no server rendering. Public pages that depend on search engines or link previews would need [TanStack Start](https://tanstack.com/start/latest).

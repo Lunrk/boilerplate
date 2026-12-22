@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Has no nonce on purpose: it tells UI SDK to avoid inline styles, which a
+         strict Content Security Policy blocks. See docs/frontend.md. -->
+    <meta property="csp-nonce" />
+    <script src="/theme.js"></script>
     <title>Boilerplate</title>
   </head>
   <body>

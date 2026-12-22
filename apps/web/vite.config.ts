@@ -1,4 +1,5 @@
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, lazyPlugins, loadEnv } from "vite-plus";
 
@@ -17,6 +18,7 @@ export default defineConfig(({ mode }) => {
       // Generates src/routeTree.gen.ts. Must come before React.
       tanstackRouter({ target: "react", autoCodeSplitting: true }),
       react(),
+      tailwindcss(),
     ]),
     server: { proxy },
     preview: { proxy },

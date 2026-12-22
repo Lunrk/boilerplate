@@ -48,6 +48,11 @@
     "treatConfigHintsAsErrors": true,
     "rules": {
       "cycles": "error"
+    },
+    "ignoreIssues": {
+      "packages/ui/src/components/*.tsx": [
+        "exports"
+      ]
     }
   }
 }
