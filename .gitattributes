@@ -26,3 +26,4 @@
 
 # Generated files: collapsed in GitHub diffs and left out of language stats.
 pnpm-lock.yaml linguist-generated=true
+apps/web/src/routeTree.gen.ts linguist-generated=true

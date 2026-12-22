@@ -6,6 +6,9 @@ dist/
 build/
 *.tsbuildinfo
 
+# Temporary files of the TanStack Router plugin
+.tanstack/
+
 # Test coverage
 coverage/
 

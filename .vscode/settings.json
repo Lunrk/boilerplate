@@ -21,5 +21,8 @@
   },
   "material-icon-theme.folders.associations": {
     "rulesets": "rules"
+  },
+  "files.readonlyInclude": {
+    "apps/web/src/routeTree.gen.ts": true
   }
 }
