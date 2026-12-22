@@ -25,11 +25,14 @@ trustPolicy: no-downgrade
 catalog:
   "@commitlint/cli": ^21.3.0
   "@commitlint/config-conventional": ^21.3.0
+  "@types/node": ^26.6.5
+  bingo: ^0.17.3
   knip: ^6.55.0
   typescript: ^7.0.2
   # Vite+ ships its own Vite build; keep this alias in step with vite-plus.
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.11.1
+  zod: ^4.4.3
 
 # Any dependency or plugin that imports `vite` gets the Vite+ core above.
 overrides:

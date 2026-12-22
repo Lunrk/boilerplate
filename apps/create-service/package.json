@@ -1,0 +1,17 @@
+{
+  "name": "@workspace/create-service",
+  "private": true,
+  "bin": "./src/cli.ts",
+  "type": "module",
+  "exports": {},
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@workspace/generator-kit": "workspace:*",
+    "bingo": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:"
+  }
+}
