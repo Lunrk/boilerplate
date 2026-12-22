@@ -220,8 +220,8 @@ catalogs:
       specifier: ^26.6.5
       version: 26.6.12
     bingo:
-      specifier: ^0.17.3
-      version: 0.17.3
+      specifier: ^0.18.0
+      version: 0.18.0
     knip:
       specifier: ^6.55.0
       version: 6.55.0
@@ -265,7 +265,7 @@ importers:
         version: link:../../packages/generator-kit
       bingo:
         specifier: 'catalog:'
-        version: 0.17.3
+        version: 0.18.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -278,7 +278,7 @@ importers:
         version: link:../../packages/generator-kit
       bingo:
         specifier: 'catalog:'
-        version: 0.17.3
+        version: 0.18.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -291,7 +291,7 @@ importers:
         version: link:../generator-kit
       bingo:
         specifier: 'catalog:'
-        version: 0.17.3
+        version: 0.18.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -301,7 +301,7 @@ importers:
     dependencies:
       bingo:
         specifier: 'catalog:'
-        version: 0.17.3
+        version: 0.18.0
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1152,9 +1152,6 @@ packages:
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
 
-  '@types/parse-path@7.0.3':
-    resolution: {integrity: sha512-LriObC2+KYZD3FzCrgWGv/qufdUy4eXrxcLgQMfYXgPbLIecKIsVBaQgUPmxSSLcjmYbDTQbMgr6qr6l/eb7Bg==}
-
   '@typescript/typescript-aix-ppc64@7.0.2':
     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
     engines: {node: '>=16.20.0'}
@@ -1513,8 +1510,8 @@ packages:
     resolution: {integrity: sha512-D7h4TDhpp2hHeyE5bfpec1YezXbIV5+ZxCvfwxoSdv9pQsWLTAWB2cwVvoeht2JxGpik1uTG2mociHxevN9Cfw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  bingo@0.17.3:
-    resolution: {integrity: sha512-cKSAU8mN3gB4hdPsW36FlcZXnbOb//Gao9gsMoECXBJ7tP17C5SE7gw+y1Sp6+b8NG+dxIlZyVcnrdWrCwFQ5A==}
+  bingo@0.18.0:
+    resolution: {integrity: sha512-/gBz+ksYS09dWr6a9+fFHYut3gtPscMfB6NBBtjv8MuG684oCo4H/dVAAUlPyih7Kam7fdj3VPHgu8WVT3y/5w==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
@@ -1691,11 +1688,11 @@ packages:
   get-tsconfig@4.14.6:
     resolution: {integrity: sha512-rAoS+bjL3OtXp9TsB5FQZc3qPh01/82Ymqn1/VQUvtp5f+rKIfxyKLm9ZcT5/lj5j1VAndqJUzMdxjjXe7GC+A==}
 
-  git-up@8.1.2:
-    resolution: {integrity: sha512-yx6ljzC+A6T+thY2Q7JEMCj+gAn3e8do1qlF4dbufLdUzCsjb/18rVLQ4dxD2Mjus+nnOX3/TAMOqfafo8rwYg==}
+  git-up@9.0.0:
+    resolution: {integrity: sha512-fWZCHJLfTUT27z8R3Sz4eBiD91oIqHjUIRdH4I+Rl7SyN6Wt3r2Q2SvUQVsueLwjJFBe47J5u0ndnYqYtl/VxQ==}
 
-  git-url-parse@16.1.1:
-    resolution: {integrity: sha512-LsklVS3TuMUSNSIpD71rU2tSNo7fOf9SDp6QJzUoN8R3KZZH/nVFn7q5kZIY7g0URpFIy4WcxluCc2Y0x2k38A==}
+  git-url-parse@17.0.0:
+    resolution: {integrity: sha512-S14YxdqBBTngZy0tQUMYqncr+l+OE3Y48KTvXHaxjB4Pha2FtH4Z5Aux/QeoWTqm4zj9JX6Qn46R4eZiLB+McA==}
 
   global-directory@5.0.0:
     resolution: {integrity: sha512-1pgFdhK3J2LeM+dVf2Pd424yHx2ou338lC0ErNP2hPx4j8eW1Sp0XqSjNxtk6Tc4Kr5wlWtSvz8cn2yb7/SG/w==}
@@ -1974,8 +1971,8 @@ packages:
       '@clack/prompts':
         optional: true
 
-  parse-url@9.2.0:
-    resolution: {integrity: sha512-bCgsFI+GeGWPAvAiUv63ZorMeif3/U0zaXABGJbOWt5OH2KCaPHF6S+0ok4aqM9RuIPGyZdx9tR9l13PsW4AYQ==}
+  parse-url@11.2.1:
+    resolution: {integrity: sha512-q0EmJAKknPTDYvkJ9rW2cD/Y03YdKp6xrQnZlwPQp84h0q7DRT2JTT7lP3mGSzt3v4sUpag6/4yyEMImk5uxuw==}
     engines: {node: '>=14.13.0'}
 
   path-key@4.0.0:
@@ -2959,8 +2956,6 @@ snapshots:
 
   '@types/normalize-package-data@2.4.4': {}
 
-  '@types/parse-path@7.0.3': {}
-
   '@typescript/typescript-aix-ppc64@7.0.2':
     optional: true
 
@@ -3200,7 +3195,7 @@ snapshots:
       get-github-auth-token: 0.2.2
       octokit: 5.0.7
 
-  bingo@0.17.3:
+  bingo@0.18.0:
     dependencies:
       '@clack/prompts': 1.9.0
       all-properties-lazy: 0.1.1
@@ -3210,7 +3205,7 @@ snapshots:
       cached-factory: 0.3.0
       call-id: 0.1.0
       get-github-auth-token: 0.2.2
-      git-url-parse: 16.1.1
+      git-url-parse: 17.0.0
       hash-object: 5.1.0
       hosted-git-info: 10.1.1
       new-github-repository: 0.4.1
@@ -3365,14 +3360,14 @@ snapshots:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
-  git-up@8.1.2:
+  git-up@9.0.0:
     dependencies:
       is-ssh: 1.4.2
-      parse-url: 9.2.0
+      parse-url: 11.2.1
 
-  git-url-parse@16.1.1:
+  git-url-parse@17.0.0:
     dependencies:
-      git-up: 8.1.2
+      git-up: 9.0.0
 
   global-directory@5.0.0:
     dependencies:
@@ -3681,9 +3676,8 @@ snapshots:
     optionalDependencies:
       '@clack/prompts': 1.9.0
 
-  parse-url@9.2.0:
+  parse-url@11.2.1:
     dependencies:
-      '@types/parse-path': 7.0.3
       parse-path: 7.1.2
 
   path-key@4.0.0: {}

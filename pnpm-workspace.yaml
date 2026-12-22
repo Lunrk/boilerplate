@@ -26,7 +26,7 @@ catalog:
   "@commitlint/cli": ^21.3.0
   "@commitlint/config-conventional": ^21.3.0
   "@types/node": ^26.6.5
-  bingo: ^0.17.3
+  bingo: ^0.18.0
   knip: ^6.55.0
   typescript: ^7.0.2
   # Vite+ ships its own Vite build; keep this alias in step with vite-plus.
