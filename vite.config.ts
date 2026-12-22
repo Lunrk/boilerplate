@@ -7,12 +7,16 @@ const noParentImports = {
   message: "Use `#/` inside a package and the package name across packages.",
 };
 
+// Written by the TanStack Router plugin. Knip still checks its imports.
+const generated = ["apps/web/src/routeTree.gen.ts"];
+
 export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
-  fmt: {},
+  fmt: { ignorePatterns: generated },
   lint: {
+    ignorePatterns: generated,
     // Oxlint reports rules for code that is definitely wrong only as warnings
     // by default, and warnings don't fail `vp check`. Make them errors.
     categories: { correctness: "error" },
@@ -25,7 +29,9 @@ export default defineConfig({
       {
         // Browser code. An override replaces the rule, so it repeats the pattern.
         files: ["apps/web/src/**"],
+        plugins: ["react", "jsx-a11y"],
         rules: {
+          "react/rules-of-hooks": "error",
           "no-restricted-imports": [
             "error",
             {

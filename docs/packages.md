@@ -15,6 +15,7 @@
 - **Public API.** Other packages can only import what `exports` lists. Apps export nothing.
 - **Server code.** A package used by both sides puts its server code behind a `./server` export. Browser code cannot import it, nor `node:*`, the API, or the database package.
 - **Dependencies.** Declare everything the package's own code imports: `catalog:` for npm packages, `workspace:*` for workspace packages. For npm packages, `pnpm add` writes `catalog:` by itself. The root owns `vite-plus`, `typescript`, and the other repository tools.
+- **Agent skills.** `pnpm install` may list packages whose skills, which are instructions for AI agents, await approval. None are approved yet: do not run `pnpm approve` for them without reading their content. Installs work without them.
 - **Environment variables.** Only apps read them. Packages receive values as arguments.
 - **TypeScript.** Extend `tsconfig.base.json` and add only what the environment needs, such as DOM or Node.js types.
 - **Scripts.** Name them `typecheck`, `test`, and `build`, so that `pnpm verify` runs them. `pnpm dev` runs every `dev` script.
