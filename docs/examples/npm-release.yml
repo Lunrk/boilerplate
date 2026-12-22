@@ -1,0 +1,89 @@
+# Example, not active: GitHub only runs workflows in .github/workflows.
+# Read "Release" in docs/packages.md before copying this file there.
+#
+# Renovate does not update this copy. Before activating it, check every action
+# pin: take checkout and pnpm/setup from ci.yml, and compare the artifact
+# actions with their latest releases.
+name: npm release
+
+on:
+  push:
+    branches: [main]
+    # `pnpm version -r` updates this file, so only merged releases start a run.
+    paths: [.changeset/ledger.yaml]
+  # Retry by hand. pnpm refuses to stage from another branch than main.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  # Never interrupt a release halfway.
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No cache: a release must not reuse files saved by another run.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .node-version
+          require-lockfile: true
+
+      - run: pnpm verify
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: packages/*/dist
+          if-no-files-found: error
+          retention-days: 1
+
+  stage:
+    # The only job that can authenticate to npm. It installs no dependencies
+    # and runs no package scripts.
+    name: stage
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    # Create it in the repository settings and restrict it to the main branch.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # Trusted publishing (OIDC).
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .node-version
+          install: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: packages
+
+      # pnpm packs a package without its build output and reports success, so
+      # check the contents of every package before staging any of them.
+      - name: Check the packages
+        shell: bash # Sets `pipefail`, so a pnpm error also fails the step.
+        run: |
+          pnpm stage publish -r --ignore-scripts --dry-run --json | tee "$RUNNER_TEMP/packages.json"
+          jq --exit-status 'all(.[].files | map(.path);
+            any(test("^dist/.+\\.mjs$")) and any(test("^dist/.+\\.d\\.mts$")))' "$RUNNER_TEMP/packages.json" ||
+            { echo "::error::A package has no JavaScript or type declarations in dist."; exit 1; }
+
+      # Nothing is public until a maintainer approves it with 2FA.
+      - run: pnpm stage publish -r --ignore-scripts
