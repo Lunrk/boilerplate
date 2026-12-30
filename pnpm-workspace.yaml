@@ -54,7 +54,7 @@ catalog:
   typescript: ^7.0.2
   # Vite+ ships its own Vite build; keep this alias in step with vite-plus.
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
-  vite-plus: 1.11.1
+  vite-plus: 1.12.0
 
 # Any dependency or plugin that imports `vite` gets the Vite+ core above.
 overrides:
